@@ -1,0 +1,76 @@
+.ollama-model-field {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color, #555);
+    border-radius: var(--node-widget-radius, 8px);
+    background: var(--comfy-input-bg, #222);
+    color: var(--input-text, #ddd);
+    font: 12px sans-serif;
+}
+
+.ollama-model-field label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    color: var(--descrip-text, #aaa);
+}
+
+.ollama-model-field input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+    text-align: right;
+    text-overflow: ellipsis;
+}
+
+.ollama-model-field input,
+.ollama-model-field button,
+.ollama-model-menu button {
+    border: 0;
+    background: transparent;
+    color: var(--input-text, #ddd);
+    font: inherit;
+}
+
+.ollama-model-field button {
+    width: 24px;
+    height: 100%;
+    padding: 0;
+    border-radius: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.ollama-model-menu {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    max-height: 12rem;
+    margin: 0;
+    padding: 4px;
+    overflow: auto;
+    border: 1px solid var(--border-color, #555);
+    border-radius: 8px;
+    background: var(--comfy-menu-bg, #222);
+    box-shadow: 0 4px 12px #0004;
+    font: 12px sans-serif;
+}
+
+.ollama-model-menu button {
+    display: block;
+    width: 100%;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-align: right;
+    cursor: pointer;
+}
+
+.ollama-model-field button:hover,
+.ollama-model-menu button:hover,
+.ollama-model-menu button[aria-pressed="true"] {
+    background: var(--comfy-input-bg-hover, var(--border-color, #444));
+}
