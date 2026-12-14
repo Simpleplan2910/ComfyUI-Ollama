@@ -1,0 +1,69 @@
+.ollama-history-turns {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    contain: size;
+    padding: 6px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--border-color, #555);
+    border-radius: var(--node-widget-radius, 6px);
+    background: var(--input, var(--comfy-input-bg, #222));
+    color: var(--input-text, #ddd);
+    font: 12px/1.5 sans-serif;
+    user-select: text;
+}
+
+.ollama-history-turns article {
+    position: relative;
+}
+
+.ollama-history-turns article + article {
+    margin-top: 3px;
+    border-top: 1px solid var(--border-color, #555);
+}
+
+.ollama-history-turns summary {
+    padding: 4px 124px 4px 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    list-style-position: inside;
+    cursor: pointer;
+}
+
+.ollama-history-turns summary:hover {
+    background: var(--comfy-input-bg-hover, var(--border-color, #444));
+}
+
+.ollama-history-turns article label {
+    position: absolute;
+    inset: 0 4px auto auto;
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    cursor: pointer;
+}
+
+.ollama-history-turns article [role="status"] {
+    display: block;
+    text-align: right;
+}
+
+.ollama-history-transcript {
+    padding: 4px 8px 8px;
+}
+
+.ollama-history-transcript > div + div {
+    margin-top: 10px;
+}
+
+.ollama-history-turns p {
+    margin: 2px 0 0;
+    white-space: pre-wrap;
+    font-family: ui-monospace, monospace;
+}

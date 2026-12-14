@@ -6,9 +6,13 @@
     box-sizing: border-box;
     border: 1px solid var(--border-color, #555);
     border-radius: var(--node-widget-radius, 8px);
-    background: var(--comfy-input-bg, #222);
+    background-color: var(--input, var(--comfy-input-bg, #222));
     color: var(--input-text, #ddd);
     font: 12px sans-serif;
+}
+
+.ollama-model-field:hover {
+    background-color: var(--muted, var(--comfy-input-bg, #222));
 }
 
 .ollama-model-field label {
@@ -16,15 +20,7 @@
     flex: 1;
     align-items: center;
     min-width: 0;
-    color: var(--descrip-text, #aaa);
-}
-
-.ollama-model-field input {
-    flex: 1;
-    min-width: 0;
-    padding: 0 8px;
-    text-align: right;
-    text-overflow: ellipsis;
+    color: var(--node-foreground, var(--descrip-text, #aaa));
 }
 
 .ollama-model-field input,
@@ -34,6 +30,20 @@
     background: transparent;
     color: var(--input-text, #ddd);
     font: inherit;
+}
+
+.ollama-model-field input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 8px;
+    text-align: right;
+    text-overflow: ellipsis;
+    color: var(--foreground, var(--input-text, #ddd));
+}
+
+.ollama-model-field input::placeholder {
+    color: var(--muted-foreground, var(--descrip-text, #aaa));
+    opacity: 1;
 }
 
 .ollama-model-field button {

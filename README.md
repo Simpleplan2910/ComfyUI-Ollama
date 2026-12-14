@@ -26,3 +26,15 @@ Generate Text (Ollama) → generated_text → Preview as Text
 3. To describe a picture, connect **Load Image** to **image1** and change the prompt to `Describe this image in two sentences.` Each image socket accepts one image.
 
 Use **max_length** to cap generated tokens. Set **keep_alive** to `5m` if you want Ollama to keep the model loaded between runs.
+
+## Ollama Agent with MCP
+
+Install `requirements.txt` into ComfyUI's Python environment for MCP support. Connect one or more **Ollama MCP Server** nodes in a chain and connect the last one to **Ollama Agent**. Choose a model with tool support. The Agent discovers tools once per turn and uses **max_tool_calls** to limit calls across all connected servers.
+
+Connections are reused across turns and close after five idle minutes. A failed connection is replaced on the next turn. A tool call interrupted by a connection failure may already have run.
+
+For **stdio**, enter the executable and a JSON array of arguments. For **Streamable HTTP** or **Legacy SSE**, enter the MCP endpoint URL. Local subprocesses set `DISABLE_TELEMETRY=true` for servers that honor it.
+
+Set **session** to a name and reuse it on later runs to continue the conversation. Each session has a JSONL file in this node pack's `sessions/` folder, with one record per completed turn. Images are stored as base64 on their original messages and replayed with the history. A blank session runs without history.
+
+Click **View history** on an Agent to add or focus an **Ollama History** node for its session. Click a turn to expand or collapse it. **Include in context** controls whether a turn is sent to Ollama on later runs. The setting is shared by all Agents using that session. New turns are included by default.
